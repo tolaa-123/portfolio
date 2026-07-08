@@ -7,6 +7,16 @@ import { Github, ExternalLink, Star } from 'lucide-react'
 
 const projects = [
   {
+    title: 'ATM Simulation App',
+    category: 'Web Application',
+    description: 'Fully functional ATM simulation with multi-language support (English, Amharic, Afan Oromo). Features withdraw, deposit, balance check, and transfer operations with realistic banking interface.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    github: 'https://github.com/tolaa-123/atm-simulation',
+    live: '',
+    image: '/image.png',
+    featured: true,
+  },
+  {
     title: 'Med-Connect',
     category: 'Healthcare SaaS',
     description: 'Platform connecting patients, doctors, pharmacies. Digital prescriptions, appointments, payments.',
