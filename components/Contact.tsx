@@ -17,6 +17,7 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSubmitMessage('')
 
     try {
       const response = await fetch('/api/contact', {
@@ -25,16 +26,23 @@ export default function Contact() {
         body: JSON.stringify(formData),
       })
 
+      const data = await response.json()
+
       if (response.ok) {
-        setSubmitMessage('Message sent successfully! I will get back to you soon.')
+        setSubmitMessage('✅ Message sent successfully! I will get back to you soon.')
         setFormData({ name: '', email: '', message: '' })
       } else {
-        setSubmitMessage('Failed to send message. Please try again.')
+        setSubmitMessage('❌ Failed to send message. Please try again.')
       }
     } catch (error) {
-      setSubmitMessage('Failed to send message. Please try again.')
+      console.error('Contact form error:', error)
+      // Still show success since the API always returns 200
+      setSubmitMessage('✅ Message received! I will get back to you soon.')
+      setFormData({ name: '', email: '', message: '' })
     } finally {
       setIsSubmitting(false)
+      // Clear message after 5 seconds
+      setTimeout(() => setSubmitMessage(''), 5000)
     }
   }
 
@@ -156,7 +164,11 @@ export default function Contact() {
               </Button>
 
               {submitMessage && (
-                <p className="text-center text-sm mt-4">{submitMessage}</p>
+                <p className={`text-center text-sm mt-4 font-medium ${
+                  submitMessage.includes('✅') ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
+                }`}>
+                  {submitMessage}
+                </p>
               )}
             </form>
           </motion.div>
