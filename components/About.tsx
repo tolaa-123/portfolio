@@ -5,7 +5,7 @@ import { Badge } from './ui/badge'
 import { GraduationCap, Briefcase, Award } from 'lucide-react'
 
 const timeline = [
-  { year: '2023 - 2026', title: 'Education', subtitle: 'Jimma University', icon: '🎓' },
+  { year: '2022 - 2026', title: 'Education', subtitle: 'Jimma University', icon: '🎓' },
   { year: 'Jun - Sep 2025', title: 'Internship', subtitle: 'Ewunet PLC', icon: '💼' },
   { year: '2024', title: 'FurnitureERP', subtitle: 'Project Manager', icon: '🏢' },
   { year: '2024-2025', title: 'Med-Connect', subtitle: 'Healthcare Platform', icon: '🏥' },
@@ -54,7 +54,7 @@ export default function About() {
                     <p className="text-xs sm:text-sm text-muted-foreground">BSc in Computer Science</p>
                     <p className="text-xs sm:text-sm text-muted-foreground">Jimma University</p>
                     <Badge className="mt-2 bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 text-xs">
-                      2023 - 2026
+                      2022 - 2026
                     </Badge>
                   </div>
                 </div>
