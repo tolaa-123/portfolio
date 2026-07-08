@@ -54,10 +54,14 @@ export default function Navbar() {
         <nav className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-blue-500 rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-xl">DA</span>
+            <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+              <span className="text-white font-bold text-xl">&lt;/&gt;</span>
             </div>
-            <span className="font-bold text-lg hidden sm:block">Dereje Ayele</span>
+            <span className="font-bold text-lg hidden sm:block">
+              <span className="text-indigo-600 dark:text-indigo-400">&lt;</span>
+              Dereje
+              <span className="text-indigo-600 dark:text-indigo-400"> /&gt;</span>
+            </span>
           </Link>
 
           {/* Desktop Menu */}

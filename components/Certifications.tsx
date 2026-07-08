@@ -39,10 +39,17 @@ export default function Certifications() {
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Button
+                    asChild
                     className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
                   >
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    View Certificate
+                    <a 
+                      href="/udacity certificate (2).pdf" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink className="mr-2 h-4 w-4" />
+                      View Certificate
+                    </a>
                   </Button>
                 </div>
               </div>

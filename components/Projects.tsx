@@ -12,7 +12,18 @@ const projects = [
     description: 'Platform connecting patients, doctors, pharmacies. Digital prescriptions, appointments, payments.',
     tech: ['Next.js', 'Node.js', 'PostgreSQL', 'PostGIS'],
     github: 'https://github.com/tolaa-123/Med-Connect-system',
+    live: '',
     image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800',
+    featured: true,
+  },
+  {
+    title: 'Portfolio Website',
+    category: 'Personal Portfolio',
+    description: 'Modern portfolio website with dark/light mode, responsive design, contact form, GitHub integration.',
+    tech: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    github: 'https://github.com/tolaa-123/portfolio',
+    live: 'https://tolaa-123.vercel.app',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800',
     featured: true,
   },
   {
@@ -21,6 +32,7 @@ const projects = [
     description: 'Complete ERP solution. 15K+ lines, 20+ tables, 50+ features. Payroll, inventory, production.',
     tech: ['PHP', 'MySQL', 'Bootstrap', 'JavaScript'],
     github: 'https://github.com/tolaa-123/furniture-management-sys-',
+    live: '',
     image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800',
   },
   {
@@ -29,6 +41,7 @@ const projects = [
     description: 'Media download bot. Video/audio conversion, compression, statistics tracking.',
     tech: ['Python', 'Telegram API', 'FFmpeg', 'SQLite'],
     github: 'https://github.com/tolaa-123/telegram-download-bots',
+    live: '',
     image: 'https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=800',
   },
 ]
@@ -116,13 +129,16 @@ export default function Projects() {
                     <Github className="mr-2 h-4 w-4" />
                     GitHub
                   </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="border-gray-700"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                  </Button>
+                  {project.live && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-gray-700"
+                      onClick={() => window.open(project.live, '_blank')}
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </Button>
+                  )}
                 </div>
               </div>
             </motion.div>
