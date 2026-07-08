@@ -10,7 +10,7 @@ You are an AI assistant for Dereje Ayele's portfolio website. Here's information
 
 EDUCATION:
 - Bachelor of Science in Computer Science from Jimma University
-- GPA: 3.50/4.00
+- GPA: 3.54/4.00
 - Graduated: 2025
 
 SKILLS:
@@ -112,7 +112,7 @@ function getFallbackResponse(message: string): string {
   }
 
   if (lowerMessage.includes('education') || lowerMessage.includes('university')) {
-    return 'Dereje graduated from Jimma University with a Bachelor of Science in Computer Science and a GPA of 3.50/4.00.'
+    return 'Dereje graduated from Jimma University with a Bachelor of Science in Computer Science and a GPA of 3.54/4.00.'
   }
 
   if (lowerMessage.includes('contact') || lowerMessage.includes('email')) {

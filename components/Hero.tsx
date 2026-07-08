@@ -10,7 +10,7 @@ const stats = [
   { icon: '🎯', value: '1', label: 'Programming Internship' },
   { icon: '💻', value: '15K+', label: 'Lines of Code' },
   { icon: '🔥', value: '100+', label: 'Git Commits' },
-  { icon: '🎓', value: '3.50/4.00', label: 'GPA' },
+  { icon: '🎓', value: '3.54/4.00', label: 'GPA' },
 ]
 
 const techIcons = [
