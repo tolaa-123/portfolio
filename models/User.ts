@@ -7,6 +7,9 @@ export interface IUser extends Document {
   name: string
   role: 'admin' | 'user'
   createdAt: Date
+  resetPasswordToken?: string
+  resetPasswordExpires?: Date
+  passwordChangedAt?: Date
   comparePassword(candidatePassword: string): Promise<boolean>
 }
 
@@ -35,7 +38,10 @@ const UserSchema = new Schema<IUser>({
   createdAt: {
     type: Date,
     default: Date.now
-  }
+  },
+  resetPasswordToken: String,
+  resetPasswordExpires: Date,
+  passwordChangedAt: Date
 })
 
 UserSchema.pre('save', async function(next) {

@@ -21,10 +21,13 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center md:text-left"
+          className="text-center md:text-left mb-8 sm:mb-12"
         >
-          <Badge className="mb-3 sm:mb-4 bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20">ABOUT ME</Badge>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 sm:mb-12">
+          <div className="inline-flex items-center gap-3 mb-4 px-5 py-2.5 rounded-full bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 border border-blue-500/30 backdrop-blur-sm">
+            <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
+            <span className="text-sm sm:text-base font-bold uppercase tracking-wider bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">About Me</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
             Building solutions that<br className="hidden sm:block" /> make a difference
           </h2>
         </motion.div>

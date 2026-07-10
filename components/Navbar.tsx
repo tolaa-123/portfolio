@@ -67,13 +67,23 @@ export default function Navbar() {
           {/* Desktop Menu */}
           <div className="hidden lg:flex items-center gap-8">
             {navItems.map((item) => (
-              <button
-                key={item.path}
-                onClick={() => handleNavClick(item.path)}
-                className="text-foreground/70 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-sm font-medium relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-600 after:transition-all hover:after:w-full"
-              >
-                {item.name}
-              </button>
+              item.path.startsWith('#') ? (
+                <button
+                  key={item.path}
+                  onClick={() => handleNavClick(item.path)}
+                  className="text-foreground/70 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-sm font-medium relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-600 after:transition-all hover:after:w-full"
+                >
+                  {item.name}
+                </button>
+              ) : (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className="text-foreground/70 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-sm font-medium relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-600 after:transition-all hover:after:w-full"
+                >
+                  {item.name}
+                </Link>
+              )
             ))}
           </div>
 
@@ -117,20 +127,27 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="lg:hidden pb-4 bg-white dark:bg-card rounded-b-2xl shadow-lg"
-          >
+          <div className="lg:hidden pb-4 bg-white dark:bg-card rounded-b-2xl shadow-lg">
             <div className="flex flex-col gap-4 px-4">
               {navItems.map((item) => (
-                <button
-                  key={item.path}
-                  onClick={() => handleNavClick(item.path)}
-                  className="text-left py-2 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                >
-                  {item.name}
-                </button>
+                item.path.startsWith('#') ? (
+                  <button
+                    key={item.path}
+                    onClick={() => handleNavClick(item.path)}
+                    className="text-left py-2 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  >
+                    {item.name}
+                  </button>
+                ) : (
+                  <Link
+                    key={item.path}
+                    href={item.path}
+                    onClick={() => setIsOpen(false)}
+                    className="text-left py-2 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  >
+                    {item.name}
+                  </Link>
+                )
               ))}
               <Button className="bg-indigo-600 hover:bg-indigo-700 w-full" asChild>
                 <a href="/Dereje_Ayele_Red.pdf" download="Dereje_Ayele_CV.pdf">
@@ -139,7 +156,7 @@ export default function Navbar() {
                 </a>
               </Button>
             </div>
-          </motion.div>
+          </div>
         )}
       </div>
     </header>

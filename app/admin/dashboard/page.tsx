@@ -11,10 +11,11 @@ import {
   FolderKanban, 
   Mail, 
   Award, 
-  Users,
   Code,
   TrendingUp,
-  Eye
+  Eye,
+  FileDown,
+  Settings
 } from 'lucide-react'
 
 export default function AdminDashboard() {
@@ -206,6 +207,23 @@ export default function AdminDashboard() {
           <Card className="hover:shadow-lg transition-shadow cursor-pointer">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
+                <FileDown className="h-5 w-5" />
+                Manage CV
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground mb-4">
+                Upload and manage different CV versions
+              </p>
+              <Button asChild className="w-full">
+                <Link href="/admin/dashboard/cv">Manage CV</Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
                 Analytics
               </CardTitle>
@@ -216,6 +234,23 @@ export default function AdminDashboard() {
               </p>
               <Button asChild className="w-full">
                 <Link href="/admin/dashboard/analytics">View Analytics</Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer border-2 border-blue-500">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Settings className="h-5 w-5" />
+                Settings
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground mb-4">
+                Change password and manage account
+              </p>
+              <Button asChild className="w-full">
+                <Link href="/admin/dashboard/settings">Manage Settings</Link>
               </Button>
             </CardContent>
           </Card>

@@ -2,8 +2,8 @@ import mongoose, { Schema, Document, Model } from 'mongoose'
 
 export interface ISkill extends Document {
   name: string
-  category: 'Frontend' | 'Backend' | 'Database' | 'Programming' | 'Tools'
-  proficiency: number
+  category: 'Frontend' | 'Backend' | 'Database' | 'Tools' | 'Other'
+  level: number
   icon?: string
   order: number
 }
@@ -16,9 +16,9 @@ const SkillSchema = new Schema<ISkill>({
   category: {
     type: String,
     required: true,
-    enum: ['Frontend', 'Backend', 'Database', 'Programming', 'Tools']
+    enum: ['Frontend', 'Backend', 'Database', 'Tools', 'Other']
   },
-  proficiency: {
+  level: {
     type: Number,
     min: 0,
     max: 100,

@@ -2,31 +2,23 @@
 
 import { motion } from 'framer-motion'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
-import { Badge } from './ui/badge'
+import { useEffect, useState } from 'react'
 
-const skills = [
-  { name: 'React.js', level: 95, icon: '⚛️', years: '2+ years' },
-  { name: 'Next.js', level: 90, icon: '▲', years: '1+ years' },
-  { name: 'Vue.js', level: 85, icon: '💚', years: '2+ years' },
-  { name: 'TypeScript', level: 92, icon: '📘', years: '2+ years' },
-  { name: 'Tailwind CSS', level: 95, icon: '🎨', years: '2+ years' },
-  { name: 'HTML5', level: 98, icon: '🌐', years: '3+ years' },
-  { name: 'CSS3', level: 95, icon: '🎨', years: '3+ years' },
-  { name: 'Node.js', level: 88, icon: '🟢', years: '2+ years' },
-  { name: 'Laravel', level: 85, icon: '🔴', years: '2+ years' },
-  { name: 'PostgreSQL', level: 82, icon: '🐘', years: '1+ years' },
-  { name: 'MongoDB', level: 88, icon: '🍃', years: '2+ years' },
-  { name: 'Git', level: 90, icon: '📦', years: '3+ years' },
-]
+interface Skill {
+  _id: string
+  name: string
+  category: string
+  level: number
+  icon?: string
+}
 
-const SkillCard = ({ skill }: { skill: typeof skills[0] }) => (
+const SkillCard = ({ skill }: { skill: Skill }) => (
   <div className="bg-white dark:bg-card p-4 sm:p-5 rounded-xl border border-border hover:border-blue-500/40 hover:shadow-lg transition-all group">
     <div className="flex items-center justify-between mb-2 sm:mb-3">
       <div className="flex items-center gap-2 sm:gap-3">
-        <span className="text-2xl sm:text-3xl">{skill.icon}</span>
+        <span className="text-2xl sm:text-3xl">{skill.icon || '•'}</span>
         <div>
           <h4 className="font-semibold text-sm sm:text-base">{skill.name}</h4>
-          <p className="text-xs text-muted-foreground">{skill.years}</p>
         </div>
       </div>
       <span className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">{skill.level}%</span>
@@ -44,6 +36,41 @@ const SkillCard = ({ skill }: { skill: typeof skills[0] }) => (
 )
 
 export default function Skills() {
+  const [skills, setSkills] = useState<Skill[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetchSkills()
+  }, [])
+
+  const fetchSkills = async () => {
+    try {
+      const response = await fetch('/api/skills')
+      if (response.ok) {
+        const data = await response.json()
+        setSkills(Array.isArray(data) ? data : [])
+      }
+    } catch (error) {
+      console.error('Failed to fetch skills:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const getSkillsByCategory = (category: string) => {
+    return skills.filter(skill => skill.category === category)
+  }
+
+  if (loading) {
+    return (
+      <section id="skills" className="py-12 sm:py-16 md:py-20">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-muted-foreground">Loading skills...</p>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section id="skills" className="py-12 sm:py-16 md:py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -54,75 +81,82 @@ export default function Skills() {
           viewport={{ once: true }}
           className="text-center mb-8 sm:mb-12"
         >
-          <Badge className="mb-3 sm:mb-4 bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20">MY SKILLS</Badge>
+          <div className="inline-flex items-center gap-3 mb-4 px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-500/10 via-blue-500/10 to-cyan-500/10 border border-indigo-500/30 backdrop-blur-sm">
+            <div className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></div>
+            <span className="text-sm sm:text-base font-bold uppercase tracking-wider bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 bg-clip-text text-transparent">My Skills</span>
+          </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">Tech Stack & Expertise</h2>
         </motion.div>
 
-        <Tabs defaultValue="frontend" className="w-full">
+        <Tabs defaultValue="Frontend" className="w-full">
           <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 mb-6 sm:mb-8 bg-white dark:bg-card p-1 sm:p-2 gap-1">
-            <TabsTrigger value="frontend" className="text-xs sm:text-sm">Frontend</TabsTrigger>
-            <TabsTrigger value="backend" className="text-xs sm:text-sm">Backend</TabsTrigger>
-            <TabsTrigger value="database" className="text-xs sm:text-sm">Databases</TabsTrigger>
-            <TabsTrigger value="languages" className="text-xs sm:text-sm">Languages</TabsTrigger>
-            <TabsTrigger value="tools" className="text-xs sm:text-sm col-span-2 sm:col-span-1">Tools</TabsTrigger>
+            <TabsTrigger value="Frontend" className="text-xs sm:text-sm">Frontend</TabsTrigger>
+            <TabsTrigger value="Backend" className="text-xs sm:text-sm">Backend</TabsTrigger>
+            <TabsTrigger value="Database" className="text-xs sm:text-sm">Database</TabsTrigger>
+            <TabsTrigger value="Tools" className="text-xs sm:text-sm">Tools</TabsTrigger>
+            <TabsTrigger value="Other" className="text-xs sm:text-sm col-span-2 sm:col-span-1">Other</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="frontend">
+          <TabsContent value="Frontend">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              {skills.slice(0, 7).map((skill, i) => (
-                <SkillCard key={i} skill={skill} />
-              ))}
+              {getSkillsByCategory('Frontend').length > 0 ? (
+                getSkillsByCategory('Frontend').map((skill) => (
+                  <SkillCard key={skill._id} skill={skill} />
+                ))
+              ) : (
+                <p className="col-span-full text-center text-muted-foreground">No frontend skills yet</p>
+              )}
             </div>
           </TabsContent>
 
-          <TabsContent value="backend">
+          <TabsContent value="Backend">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              {skills.slice(7, 9).map((skill, i) => (
-                <SkillCard key={i} skill={skill} />
-              ))}
+              {getSkillsByCategory('Backend').length > 0 ? (
+                getSkillsByCategory('Backend').map((skill) => (
+                  <SkillCard key={skill._id} skill={skill} />
+                ))
+              ) : (
+                <p className="col-span-full text-center text-muted-foreground">No backend skills yet</p>
+              )}
             </div>
           </TabsContent>
 
-          <TabsContent value="database">
+          <TabsContent value="Database">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              {skills.slice(9, 11).map((skill, i) => (
-                <SkillCard key={i} skill={skill} />
-              ))}
+              {getSkillsByCategory('Database').length > 0 ? (
+                getSkillsByCategory('Database').map((skill) => (
+                  <SkillCard key={skill._id} skill={skill} />
+                ))
+              ) : (
+                <p className="col-span-full text-center text-muted-foreground">No database skills yet</p>
+              )}
             </div>
           </TabsContent>
 
-          <TabsContent value="languages">
+          <TabsContent value="Tools">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              <SkillCard skill={{ name: 'JavaScript', level: 95, icon: '💛', years: '3+ years' }} />
-              <SkillCard skill={{ name: 'TypeScript', level: 92, icon: '📘', years: '2+ years' }} />
-              <SkillCard skill={{ name: 'PHP', level: 85, icon: '🐘', years: '2+ years' }} />
-              <SkillCard skill={{ name: 'Python', level: 80, icon: '🐍', years: '1+ years' }} />
-              <SkillCard skill={{ name: 'Java', level: 75, icon: '☕', years: '2+ years' }} />
-              <SkillCard skill={{ name: 'C++', level: 70, icon: '⚙️', years: '1+ years' }} />
+              {getSkillsByCategory('Tools').length > 0 ? (
+                getSkillsByCategory('Tools').map((skill) => (
+                  <SkillCard key={skill._id} skill={skill} />
+                ))
+              ) : (
+                <p className="col-span-full text-center text-muted-foreground">No tools yet</p>
+              )}
             </div>
           </TabsContent>
 
-          <TabsContent value="tools">
+          <TabsContent value="Other">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              <SkillCard skill={{ name: 'Git & GitHub', level: 90, icon: '🐙', years: '3+ years' }} />
-              <SkillCard skill={{ name: 'VS Code', level: 95, icon: '💻', years: '3+ years' }} />
-              <SkillCard skill={{ name: 'Postman', level: 88, icon: '📬', years: '2+ years' }} />
-              <SkillCard skill={{ name: 'Figma', level: 75, icon: '🎨', years: '1+ years' }} />
-              <SkillCard skill={{ name: 'Docker', level: 70, icon: '🐳', years: '1+ years' }} />
+              {getSkillsByCategory('Other').length > 0 ? (
+                getSkillsByCategory('Other').map((skill) => (
+                  <SkillCard key={skill._id} skill={skill} />
+                ))
+              ) : (
+                <p className="col-span-full text-center text-muted-foreground">No other skills yet</p>
+              )}
             </div>
           </TabsContent>
         </Tabs>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center mt-6 sm:mt-8"
-        >
-          <a href="#skills" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 inline-flex items-center gap-2 text-sm sm:text-base">
-            View All Skills →
-          </a>
-        </motion.div>
       </div>
     </section>
   )

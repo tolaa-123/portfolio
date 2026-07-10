@@ -3,103 +3,103 @@
 import { motion } from 'framer-motion'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
-import { Github, ExternalLink, Star } from 'lucide-react'
+import { Github, ExternalLink } from 'lucide-react'
+import ProjectCarousel from './ProjectCarousel'
+import { useEffect, useState } from 'react'
 
-const projects = [
-  {
-    title: 'ATM Simulation App',
-    category: 'Web Application',
-    description: 'Fully functional ATM simulation with multi-language support (English, Amharic, Afan Oromo). Features withdraw, deposit, balance check, and transfer operations with realistic banking interface.',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
-    github: 'https://github.com/tolaa-123/atm-simulation',
-    live: '',
-    image: '/image.png',
-    featured: true,
-  },
-  {
-    title: 'Med-Connect',
-    category: 'Healthcare SaaS',
-    description: 'Platform connecting patients, doctors, pharmacies. Digital prescriptions, appointments, payments.',
-    tech: ['Next.js', 'Node.js', 'PostgreSQL', 'PostGIS'],
-    github: 'https://github.com/tolaa-123/Med-Connect-system',
-    live: '',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800',
-    featured: true,
-  },
-  {
-    title: 'Portfolio Website',
-    category: 'Personal Portfolio',
-    description: 'Modern portfolio website with dark/light mode, responsive design, contact form, GitHub integration.',
-    tech: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    github: 'https://github.com/tolaa-123/portfolio',
-    live: 'https://tolaa-123.vercel.app',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800',
-    featured: true,
-  },
-  {
-    title: 'FurnitureERP',
-    category: 'Enterprise System',
-    description: 'Complete ERP solution. 15K+ lines, 20+ tables, 50+ features. Payroll, inventory, production.',
-    tech: ['PHP', 'MySQL', 'Bootstrap', 'JavaScript'],
-    github: 'https://github.com/tolaa-123/furniture-management-sys-',
-    live: '',
-    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800',
-  },
-  {
-    title: 'Telegram Bot',
-    category: 'Automation',
-    description: 'Media download bot. Video/audio conversion, compression, statistics tracking.',
-    tech: ['Python', 'Telegram API', 'FFmpeg', 'SQLite'],
-    github: 'https://github.com/tolaa-123/telegram-download-bots',
-    live: '',
-    image: 'https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=800',
-  },
-]
+interface Project {
+  _id: string
+  title: string
+  category: string
+  description: string
+  longDescription?: string
+  tech: string[]
+  github: string
+  live?: string
+  image: string
+  images?: string[]
+  featured: boolean
+}
 
 export default function Projects() {
+  const [projects, setProjects] = useState<Project[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetchProjects()
+  }, [])
+
+  const fetchProjects = async () => {
+    try {
+      const response = await fetch('/api/projects')
+      if (response.ok) {
+        const data = await response.json()
+        setProjects(Array.isArray(data) ? data : [])
+      }
+    } catch (error) {
+      console.error('Failed to fetch projects:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (loading) {
+    return (
+      <section id="projects" className="py-20">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-muted-foreground">Loading projects...</p>
+        </div>
+      </section>
+    )
+  }
+
+  if (projects.length === 0) {
+    return (
+      <section id="projects" className="py-20">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-muted-foreground">No projects yet</p>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section id="projects" className="py-20 relative">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between mb-12">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="h-px w-12 bg-blue-500"></div>
-              <span className="text-blue-400 text-sm uppercase tracking-wider">FEATURED PROJECTS</span>
+              <div className="h-1 w-12 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+              <span className="text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Featured Projects</span>
             </div>
             <h2 className="text-4xl lg:text-5xl font-bold">
               My <span className="gradient-text">Work</span>
             </h2>
           </div>
-          <button className="text-blue-400 hover:text-blue-300 transition-colors hidden md:block">
-            View All Projects →
-          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
             <motion.div
-              key={index}
+              key={project._id}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
               className="group glass rounded-xl overflow-hidden hover:bg-slate-800/50 transition-all"
             >
-              {/* Image */}
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
-                
-                {project.featured && (
-                  <Badge className="absolute top-4 right-4 bg-green-600">
-                    Production Ready
-                  </Badge>
-                )}
-              </div>
+              {/* Image Carousel */}
+              <ProjectCarousel 
+                images={project.images || [project.image]} 
+                title={project.title}
+                fillMode="contain"
+              />
+              
+              {project.featured && (
+                <Badge className="absolute top-4 right-4 bg-green-600 z-10">
+                  Production Ready
+                </Badge>
+              )}
 
               {/* Content */}
               <div className="p-6">

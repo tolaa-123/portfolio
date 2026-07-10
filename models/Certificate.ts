@@ -3,8 +3,10 @@ import mongoose, { Schema, Document, Model } from 'mongoose'
 export interface ICertificate extends Document {
   title: string
   issuer: string
-  date: Date
+  issueDate: Date
+  credentialId?: string
   credentialUrl?: string
+  description?: string
   imageUrl?: string
   order: number
 }
@@ -18,11 +20,13 @@ const CertificateSchema = new Schema<ICertificate>({
     type: String,
     required: true
   },
-  date: {
+  issueDate: {
     type: Date,
     required: true
   },
+  credentialId: String,
   credentialUrl: String,
+  description: String,
   imageUrl: String,
   order: {
     type: Number,
