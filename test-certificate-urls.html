@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Certificate URLs</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #1a1a1a; color: white; }
+        .cert { background: #2a2a2a; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        .btn { padding: 10px 20px; margin: 10px 5px 0 0; border-radius: 5px; text-decoration: none; display: inline-block; }
+        .primary { background: linear-gradient(to right, #2563eb, #9333ea); color: white; }
+        .outline { border: 2px solid #2563eb; color: #2563eb; background: transparent; }
+        .url { font-family: monospace; background: #1a1a1a; padding: 5px 10px; border-radius: 3px; margin: 5px 0; display: block; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Certificate URLs</h1>
+    <div id="result"></div>
+
+    <script>
+        fetch('/api/certificates')
+            .then(res => res.json())
+            .then(data => {
+                const cert = data[0];
+                document.getElementById('result').innerHTML = `
+                    <div class="cert">
+                        <h2>${cert.title}</h2>
+                        <p><strong>Issuer:</strong> ${cert.issuer}</p>
+                        <p><strong>Date:</strong> ${cert.date}</p>
+                        <p><strong>Credential ID:</strong> ${cert.credentialId}</p>
+                        
+                        <h3>📋 URLs in Database:</h3>
+                        <div>
+                            <strong>credentialUrl:</strong>
+                            <span class="url">${cert.credentialUrl}</span>
+                        </div>
+                        <div>
+                            <strong>Built Udacity URL:</strong>
+                            <span class="url">https://www.udacity.com/certificate/${cert.credentialId}</span>
+                        </div>
+                        
+                        <h3>🔘 Test Buttons:</h3>
+                        <a href="${cert.credentialUrl}" target="_blank" class="btn primary">
+                            🏆 View Certificate (PDF)
+                        </a>
+                        <a href="https://www.udacity.com/certificate/${cert.credentialId}" target="_blank" class="btn outline">
+                            🔗 Verify on Udacity
+                        </a>
+                        
+                        <h3>📊 Expected Behavior:</h3>
+                        <ul>
+                            <li><strong>First button</strong> should open: <code>${cert.credentialUrl}</code></li>
+                            <li><strong>Second button</strong> should open: <code>https://www.udacity.com/certificate/${cert.credentialId}</code></li>
+                        </ul>
+                    </div>
+                `;
+            })
+            .catch(err => {
+                document.getElementById('result').innerHTML = `<p style="color: red;">Error: ${err.message}</p>`;
+            });
+    </script>
+</body>
+</html>

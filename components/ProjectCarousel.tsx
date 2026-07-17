@@ -6,12 +6,19 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 interface ProjectCarouselProps {
   images: string[]
   title: string
-  fillMode?: 'cover' | 'contain' // New prop to control image fitting
+  fillMode?: 'cover' | 'contain' | 'cover-width' // Added cover-width for ATM
 }
 
 export default function ProjectCarousel({ images, title, fillMode = 'contain' }: ProjectCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
+
+  // Determine image class based on fillMode
+  const getImageClass = () => {
+    if (fillMode === 'cover') return 'object-cover'
+    if (fillMode === 'cover-width') return 'object-contain w-full'
+    return 'object-contain'
+  }
 
   // Auto-rotate images every 4 seconds
   useEffect(() => {
@@ -61,7 +68,7 @@ export default function ProjectCarousel({ images, title, fillMode = 'contain' }:
             <img
               src={image}
               alt={`${title} - Image ${index + 1}`}
-              className={`w-full h-full ${fillMode === 'cover' ? 'object-cover' : 'object-contain'} bg-slate-900`}
+              className={`h-full ${getImageClass()} bg-slate-900`}
             />
           </div>
         ))}

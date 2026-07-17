@@ -128,7 +128,7 @@ export default function ProjectDialog({ open, onClose, onSave, project }: Projec
             <Label htmlFor="longDescription">Long Description</Label>
             <Textarea
               id="longDescription"
-              value={formData.longDescription}
+              value={formData.longDescription || ''}
               onChange={(e) => setFormData({ ...formData, longDescription: e.target.value })}
               rows={4}
             />
@@ -165,7 +165,7 @@ export default function ProjectDialog({ open, onClose, onSave, project }: Projec
             <Input
               id="live"
               type="url"
-              value={formData.live}
+              value={formData.live || ''}
               onChange={(e) => setFormData({ ...formData, live: e.target.value })}
               placeholder="https://project-demo.com"
             />
@@ -201,7 +201,7 @@ export default function ProjectDialog({ open, onClose, onSave, project }: Projec
             <Input
               id="order"
               type="number"
-              value={formData.order}
+              value={formData.order || 0}
               onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })}
               placeholder="1"
             />

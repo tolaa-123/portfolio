@@ -6,9 +6,11 @@ import { GraduationCap, Briefcase, Award } from 'lucide-react'
 
 const timeline = [
   { year: '2022 - 2026', title: 'Education', subtitle: 'Jimma University', icon: '🎓' },
-  { year: 'Jun - Sep 2025', title: 'Internship', subtitle: 'Ewunet PLC', icon: '💼' },
-  { year: '2024', title: 'FurnitureERP', subtitle: 'Project Manager', icon: '🏢' },
-  { year: '2024-2025', title: 'Med-Connect', subtitle: 'Healthcare Platform', icon: '🏥' },
+  { year: 'Jul - Aug 2025', title: 'Internship', subtitle: 'Ewunet PLC', icon: '💼' },
+  { year: '2026', title: 'FurnitureERP', subtitle: 'Project Manager', icon: '🏢' },
+  { year: '2026', title: 'Med-Connect', subtitle: 'Healthcare Platform', icon: '🏥' },
+  { year: '2025', title: 'Portfolio & ATM', subtitle: 'Full Stack Projects', icon: '💻' },
+  { year: '2024', title: 'Telegram Bot', subtitle: 'Download & Conversion', icon: '🤖' },
   { year: '2025 - Present', title: 'Coursera E-Learning', subtitle: 'Online Courses', icon: '📚' },
 ]
 
@@ -68,8 +70,8 @@ export default function About() {
                   </div>
                   <div className="min-w-0">
                     <h4 className="font-semibold mb-1 text-sm sm:text-base">Certification</h4>
-                    <p className="text-xs sm:text-sm text-muted-foreground">Udacity Software Development</p>
-                    <p className="text-xs sm:text-sm text-blue-600 dark:text-blue-400 mt-1">Full Stack Development</p>
+                    <p className="text-xs sm:text-sm text-muted-foreground">Udacity Programming Fundamentals</p>
+                    <p className="text-xs sm:text-sm text-blue-600 dark:text-blue-400 mt-1">Nanodegree Program</p>
                   </div>
                 </div>
 

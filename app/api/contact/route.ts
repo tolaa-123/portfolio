@@ -69,11 +69,15 @@ export async function POST(request: NextRequest) {
         if (emailResult.mode === 'development') {
           console.log('✅ Email notification logged to console (Development Mode)')
         } else {
-          console.log('✅ Real email sent to:', process.env.ADMIN_EMAIL)
-          console.log('📬 Check your Gmail inbox: derejeayele292@gmail.com')
+          console.log('✅ Real email sent successfully!')
+          console.log('📬 Email will arrive at:', process.env.ADMIN_EMAIL || 'derejeayele292@gmail.com')
+          console.log('⏰ Wait 1-10 minutes for delivery')
         }
       } else {
-        console.log('⚠️ Email notification failed, but message saved to database')
+        console.log('\n⚠️  EMAIL SEND FAILED!')
+        console.log('Error:', emailResult.error)
+        console.log('Message was still saved to database')
+        console.log('Check Resend dashboard: https://resend.com/emails\n')
       }
 
       return NextResponse.json(

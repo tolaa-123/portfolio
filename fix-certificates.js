@@ -1,41 +1,75 @@
-require('dotenv').config()
-const mongoose = require('mongoose')
+const mongoose = require('mongoose');
+require('dotenv').config();
+
+const CertificateSchema = new mongoose.Schema({
+  title: String,
+  issuer: String,
+  date: String,
+  credentialId: String,
+  credentialUrl: String,
+  image: String,
+  skills: [String],
+  order: Number
+});
+
+const Certificate = mongoose.models.Certificate || mongoose.model('Certificate', CertificateSchema);
 
 async function fixCertificates() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI)
+    console.log('\n🔍 Checking current certificates...\n');
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log('✅ Connected to MongoDB!\n');
+
+    // Check current certificates
+    const current = await Certificate.find({});
+    console.log(`📊 Found ${current.length} certificates currently:\n`);
+    current.forEach((cert, idx) => {
+      console.log(`${idx + 1}. ${cert.title} - ${cert.issuer}`);
+    });
+
+    console.log('\n🗑️  Deleting fake certificates...\n');
+    await Certificate.deleteMany({});
+    console.log('✅ Deleted all certificates\n');
+
+    console.log('📝 Adding your real Udacity certificate...\n');
     
-    const Certificate = mongoose.model('Certificate', new mongoose.Schema({}, { strict: false }))
-    
-    // Delete all existing certificates
-    const deleteResult = await Certificate.deleteMany({})
-    console.log(`✅ Deleted ${deleteResult.deletedCount} old certificates`)
-    
-    // Add the real Udacity certificate
-    const udacityCert = await Certificate.create({
-      title: 'Udacity Software Development Certificate',
+    // Add only the real certificate
+    const realCertificate = {
+      title: 'Full Stack Web Development',
       issuer: 'Udacity',
-      issueDate: new Date('2023-12-01'), // Update with your actual date
-      credentialId: 'udacity-2023',
+      date: new Date().toISOString().split('T')[0], // Current date, update if you know the real date
+      credentialId: '', // Add if you have one
       credentialUrl: '/udacity certificate (2).pdf',
-      description: 'Completed comprehensive software development program covering modern development practices, algorithms, data structures, and software engineering principles.'
-    })
-    
-    console.log('✅ Added Udacity certificate:', udacityCert.title)
-    
+      image: '/udacity certificate (2).pdf', // Using PDF as the file
+      skills: ['Full Stack Development', 'Web Development'],
+      order: 1
+    };
+
+    await Certificate.create(realCertificate);
+    console.log('✅ Added: Full Stack Web Development - Udacity\n');
+
     // Verify
-    const allCerts = await Certificate.find({})
-    console.log(`\n✅ Database now has ${allCerts.length} certificate(s):\n`)
-    allCerts.forEach(cert => {
-      console.log(`  - ${cert.title} (${cert.issuer})`)
-    })
-    
-    await mongoose.disconnect()
-    console.log('\n✅ Done!')
+    const updated = await Certificate.find({});
+    console.log('📊 Verification - Certificates in database:\n');
+    updated.forEach((cert, idx) => {
+      console.log(`${idx + 1}. ${cert.title}`);
+      console.log(`   Issuer: ${cert.issuer}`);
+      console.log(`   Date: ${cert.date}`);
+      console.log(`   File: ${cert.credentialUrl}`);
+      console.log(`   Skills: ${cert.skills.join(', ')}\n`);
+    });
+
+    console.log('🎉 Certificate updated successfully!\n');
+    console.log('💡 If you need to update the certificate date or details:');
+    console.log('   - Go to http://localhost:3000/admin/dashboard/certificates');
+    console.log('   - Click Edit and update the information\n');
+
   } catch (error) {
-    console.error('❌ Error:', error.message)
-    process.exit(1)
+    console.error('\n❌ Error:', error.message);
+  } finally {
+    await mongoose.disconnect();
+    console.log('✅ Done\n');
   }
 }
 
-fixCertificates()
+fixCertificates();

@@ -33,7 +33,7 @@ export default function Experience() {
               <div>
                 <h3 className="text-2xl font-bold mb-1">Software Development Intern</h3>
                 <p className="text-xl text-blue-600 font-semibold mb-2">Ewunet Communication PLC</p>
-                <p className="text-muted-foreground">June 2025 – September 2025</p>
+                <p className="text-muted-foreground">July 2025 – August 2025</p>
               </div>
             </div>
 
@@ -42,39 +42,31 @@ export default function Experience() {
                 <Users className="h-6 w-6 text-blue-600 flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-bold mb-2">Team Collaboration</h4>
-                  <p className="text-muted-foreground">Worked in a team of 5 developers, collaborating on various software development projects using agile methodologies.</p>
+                  <p className="text-muted-foreground">Assisted in developing a Project Management System using Vue.js and Laravel in a collaborative 5-person team environment.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
                 <Code className="h-6 w-6 text-blue-600 flex-shrink-0 mt-1" />
                 <div>
-                  <h4 className="font-bold mb-2">Vue.js Development</h4>
-                  <p className="text-muted-foreground">Developed dynamic and responsive user interfaces using Vue.js framework, implementing modern frontend best practices.</p>
+                  <h4 className="font-bold mb-2">Task Management</h4>
+                  <p className="text-muted-foreground">Worked closely with team members to consistently complete assigned developmental tasks on or ahead of schedule.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
                 <Code className="h-6 w-6 text-blue-600 flex-shrink-0 mt-1" />
                 <div>
-                  <h4 className="font-bold mb-2">Laravel Integration</h4>
-                  <p className="text-muted-foreground">Built robust backend APIs and integrated them with frontend applications using Laravel PHP framework.</p>
+                  <h4 className="font-bold mb-2">Quality Assurance</h4>
+                  <p className="text-muted-foreground">Improved overall system quality by meticulously identifying, documenting, and resolving various software bugs and issues.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
                 <Database className="h-6 w-6 text-blue-600 flex-shrink-0 mt-1" />
                 <div>
-                  <h4 className="font-bold mb-2">MySQL Database Work</h4>
-                  <p className="text-muted-foreground">Designed and optimized database schemas, wrote complex queries, and ensured data integrity across applications.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <GitBranch className="h-6 w-6 text-blue-600 flex-shrink-0 mt-1" />
-                <div>
-                  <h4 className="font-bold mb-2">Git Collaboration</h4>
-                  <p className="text-muted-foreground">Managed version control using Git and GitHub, implementing branching strategies and code review processes.</p>
+                  <h4 className="font-bold mb-2">Testing & Validation</h4>
+                  <p className="text-muted-foreground">Maintained a high degree of accuracy while conducting testing and validating application features before deployment.</p>
                 </div>
               </div>
 

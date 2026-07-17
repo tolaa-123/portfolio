@@ -229,11 +229,17 @@ This is an automated notification from your portfolio contact form.
     })
 
     if (error) {
-      console.error('❌ Email send error:', error)
+      console.error('\n❌ EMAIL SEND FAILED:')
+      console.error('Error details:', JSON.stringify(error, null, 2))
+      console.error('This is a Resend API error\n')
       return { success: false, error }
     }
 
-    console.log('✅ Email notification sent:', data)
+    console.log('\n✅ EMAIL SENT SUCCESSFULLY!')
+    console.log('Email ID:', data?.id)
+    console.log('To:', adminEmail)
+    console.log('Subject: 🔔 New Contact Form Message from', name)
+    console.log('Check Gmail inbox within 1-10 minutes\n')
     return { success: true, data }
     
   } catch (error) {

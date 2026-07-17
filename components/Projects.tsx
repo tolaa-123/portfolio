@@ -13,9 +13,11 @@ interface Project {
   category: string
   description: string
   longDescription?: string
-  tech: string[]
+  tech?: string[]
+  technologies?: string[]
   github: string
   live?: string
+  demo?: string
   image: string
   images?: string[]
   featured: boolean
@@ -92,7 +94,7 @@ export default function Projects() {
               <ProjectCarousel 
                 images={project.images || [project.image]} 
                 title={project.title}
-                fillMode="contain"
+                fillMode={project.title === 'ATM Simulation System' ? 'cover-width' : 'contain'}
               />
               
               {project.featured && (
@@ -119,9 +121,9 @@ export default function Projects() {
 
                 {/* Tech Stack */}
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech) => (
+                  {((project.technologies || project.tech) || []).map((tech, idx) => (
                     <span
-                      key={tech}
+                      key={idx}
                       className="px-2 py-1 bg-slate-800 text-xs rounded text-gray-300"
                     >
                       {tech}

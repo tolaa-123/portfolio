@@ -9,10 +9,12 @@ interface Certificate {
   _id: string
   title: string
   issuer: string
-  issueDate: string
+  date: string
+  issueDate?: string // Backward compatibility
   credentialId?: string
   credentialUrl?: string
   description?: string
+  skills?: string[]
 }
 
 export default function Certifications() {
@@ -28,6 +30,13 @@ export default function Certifications() {
       const response = await fetch('/api/certificates')
       if (response.ok) {
         const data = await response.json()
+        console.log('📜 Certificates loaded:', data)
+        data.forEach((cert: Certificate) => {
+          console.log(`Certificate: ${cert.title}`)
+          console.log(`  credentialUrl (PDF): ${cert.credentialUrl}`)
+          console.log(`  credentialId: ${cert.credentialId}`)
+          console.log(`  Udacity URL: https://www.udacity.com/certificate/${cert.credentialId}`)
+        })
         setCertificates(Array.isArray(data) ? data : [])
       }
     } catch (error) {
@@ -83,32 +92,48 @@ export default function Certifications() {
                     <h3 className="text-2xl font-bold mb-2">{cert.title}</h3>
                     <p className="text-lg text-muted-foreground mb-2">{cert.issuer}</p>
                     <p className="text-sm text-muted-foreground mb-4">
-                      Issued: {new Date(cert.issueDate).toLocaleDateString('en-US', {
+                      Issued: {new Date(cert.date || cert.issueDate || '').toLocaleDateString('en-US', {
                         year: 'numeric',
-                        month: 'long'
+                        month: 'long',
+                        day: 'numeric'
                       })}
                       {cert.credentialId && ` • ID: ${cert.credentialId}`}
                     </p>
                     {cert.description && (
                       <p className="text-muted-foreground mb-4">{cert.description}</p>
                     )}
-                    {cert.credentialUrl && (
-                      <div className="flex flex-wrap gap-3">
+                    {cert.skills && cert.skills.length > 0 && (
+                      <div className="mb-4">
+                        <p className="text-sm font-semibold mb-2">Skills Covered:</p>
+                        <div className="flex flex-wrap gap-2">
+                          {cert.skills.map((skill, idx) => (
+                            <span
+                              key={idx}
+                              className="px-3 py-1 bg-blue-600/10 text-blue-400 rounded-full text-xs"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    <div className="flex flex-wrap gap-3">
+                      {cert.credentialUrl && (
                         <Button
                           asChild
                           className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
                         >
                           <a 
-                            href={cert.credentialUrl} 
+                            href={cert.credentialUrl}
                             target="_blank" 
                             rel="noopener noreferrer"
                           >
-                            <ExternalLink className="mr-2 h-4 w-4" />
+                            <Award className="mr-2 h-4 w-4" />
                             View Certificate
                           </a>
                         </Button>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
